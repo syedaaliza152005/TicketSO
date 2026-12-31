@@ -34,9 +34,14 @@ mongoose.connect(process.env.MONGO_URI)
         console.log('MongoDB Connection Error:', error.message);
     });
 
-// Start Server
-const PORT = process.env.PORT || 5000;
+// Start Server locally
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-});
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+    });
+}
+
+// Export app for Vercel
+module.exports = app;
